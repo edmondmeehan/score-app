@@ -107,8 +107,8 @@ export async function middleware(request: NextRequest, event: NextFetchEvent) {
 }
 
 // On dev/staging these stay open so staff can sign in (and webhooks/cron still reach the server).
-const TEST_OPEN = ['/signin', '/auth', '/two-step', '/api', '/legal', '/maintenance', '/manifest.webmanifest', '/icon.svg', '/apple-icon.png'];
-const MAINT_OPEN = ['/maintenance', '/admin', '/signin', '/auth', '/legal', '/manifest.webmanifest', '/icon.svg', '/apple-icon.png'];
+const TEST_OPEN = ['/signin', '/tickets', '/auth', '/two-step', '/api', '/legal', '/maintenance', '/manifest.webmanifest', '/icon.svg', '/apple-icon.png'];
+const MAINT_OPEN = ['/maintenance', '/tickets', '/admin', '/signin', '/auth', '/legal', '/manifest.webmanifest', '/icon.svg', '/apple-icon.png'];
 let maint: { on: boolean; at: number } = { on: false, at: 0 };
 /** Checked at most every 20 seconds per server instance, so it adds no real delay. */
 async function maintenanceOn(supabase: { from: (t: string) => any }): Promise<boolean> {

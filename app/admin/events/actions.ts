@@ -50,6 +50,12 @@ export async function saveEvent(form: FormData) {
     p_id: data, p_image_path: imagePath, p_host: String(form.get('host') || ''), p_dress_code: String(form.get('dress_code') || ''), p_clear_image: form.get('clear_image') === 'on',
   });
   if (extras.error && !/Could not find the function|schema cache/i.test(extras.error.message)) redirect(`/admin/events/${data}?error=` + encodeURIComponent(extras.error.message));
+  // Ticket price (blank = free RSVP) and how long before the start members can still cancel for a refund.
+  const priceRaw = String(form.get('ticket_price') || '').replace(/[$,\s]/g, '');
+  const cents = priceRaw ? Math.round(Number(priceRaw) * 100) : null;
+  if (priceRaw && !Number.isFinite(cents)) redirect(`/admin/events/${data}?error=` + encodeURIComponent('Ticket price should be a number, like 40 or 42.50.'));
+  const tix = await supabase.rpc('staff_set_event_ticket', { p_id: data, p_cents: cents, p_refund_hours: Number(form.get('refund_hours') || 48) });
+  if (tix.error && !/Could not find the function|schema cache/i.test(tix.error.message)) redirect(`/admin/events/${data}?error=` + encodeURIComponent(tix.error.message));
   revalidatePath('/admin/events');
   revalidatePath('/app/events');
   redirect(`/admin/events/${data}?saved=1`);

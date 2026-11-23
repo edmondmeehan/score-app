@@ -5,7 +5,13 @@ export type EventRow = {
   place_id?: string | null; lat?: number | null; lng?: number | null;
   image_path?: string | null; host?: string | null; dress_code?: string | null;
   recap_photos?: string[] | null; recap_note?: string | null;
+  ticket_cents?: number | null; refund_hours?: number;
 };
+
+/** $40 or $42.50 */
+export const dollars = (cents: number) => `$${(cents / 100).toFixed(cents % 100 === 0 ? 0 : 2)}`;
+/** Hours before the start when member refunds close, as words. */
+export const refundWindow = (h: number) => (h % 24 === 0 && h >= 24 ? `${h / 24} day${h === 24 ? '' : 's'}` : `${h} hour${h === 1 ? '' : 's'}`);
 
 export const when = (iso: string) =>
   new Date(iso).toLocaleString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' });

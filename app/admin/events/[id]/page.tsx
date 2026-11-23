@@ -6,7 +6,8 @@ import { supabaseServer } from '@/lib/supabase/server';
 import { BANDS } from '@/lib/types';
 import type { EventRow } from '@/lib/events';
 import { announceEvent, saveEvent, saveRecap } from '../actions';
-import { eventImage } from '@/lib/events';
+import { dollars, eventImage } from '@/lib/events';
+import { RefundTicket } from '@/app/app/events/[id]/TicketButtons';
 
 export const dynamic = 'force-dynamic';
 
@@ -17,6 +18,7 @@ const nyLocal = (iso: string | null) => {
   return `${p.year}-${p.month}-${p.day}T${p.hour}:${p.minute}`;
 };
 
+type Ticket = { id: string; user_id: string; name: string | null; status: 'paid' | 'refunded'; amount_cents: number; paid_at: string | null; refunded_at: string | null; livemode: boolean | null };
 type Rsvp = { user_id: string; name: string | null; plan: string; band: keyof typeof BANDS | null; status: string; at: string };
 
 export default async function EditEvent({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ error?: string; saved?: string; sent?: string }> }) {
@@ -30,6 +32,11 @@ export default async function EditEvent({ params, searchParams }: { params: Prom
   const { data: rsvps } = e ? await supabase.rpc('staff_event_rsvps', { p_event: e.id }) : { data: [] };
   const list = (rsvps as Rsvp[]) || [];
   const going = list.filter((r) => r.status === 'going').length;
+  const [{ data: tix }, { data: role }] = e ? await Promise.all([supabase.rpc('staff_event_tickets', { p_event: e.id }), supabase.rpc('staff_role')]) : [{ data: [] }, { data: null }];
+  const tickets = (tix as Ticket[] | null) || [];
+  const paid = tickets.filter((t) => t.status === 'paid');
+  const gross = paid.reduce((n, t) => n + t.amount_cents, 0);
+  const owner = role === 'owner';
 
   return (
     <>
@@ -72,6 +79,11 @@ export default async function EditEvent({ params, searchParams }: { params: Prom
             <label className="field grow">Price note<input className="input" name="price_note" maxLength={80} defaultValue={e?.price_note || ''} placeholder="Free for members" /></label>
           </div>
           <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}>
+            <label className="field" style={{ width: 150 }}>Ticket price ($)<input className="input" name="ticket_price" inputMode="decimal" defaultValue={e?.ticket_cents ? (e.ticket_cents / 100).toString() : ''} placeholder="Blank = free" /></label>
+            <label className="field" style={{ width: 200 }}>Refunds until (hours before)<input className="input" type="number" name="refund_hours" min={0} max={336} defaultValue={e?.refund_hours ?? 48} /></label>
+            <span className="small muted grow" style={{ alignSelf: 'center' }}>With a price, members buy a ticket (Stripe) instead of a free RSVP. Leave blank for a free event. The price can’t change once tickets are sold.</span>
+          </div>
+          <div className="row" style={{ gap: 10, flexWrap: 'wrap' }}>
             <label className="field grow">Hosted by (optional)<input className="input" name="host" maxLength={80} defaultValue={e?.host || ''} placeholder="The ScoreDate team" /></label>
             <label className="field grow">Dress code (optional)<input className="input" name="dress_code" maxLength={80} defaultValue={e?.dress_code || ''} placeholder="Cocktail" /></label>
           </div>
@@ -107,6 +119,22 @@ export default async function EditEvent({ params, searchParams }: { params: Prom
               <label className="field">Note (optional)<input className="input" name="note" maxLength={400} defaultValue={e.recap_note || ''} placeholder="Thanks for a great night at…" /></label>
               <button className="btn ghost sm">Save recap</button>
             </form>
+            {(tickets.length > 0 || (e.ticket_cents ?? 0) > 0) && (
+              <div className="card stack">
+                <h2 style={{ margin: 0, fontSize: 16 }}>Tickets · {paid.length} sold · {dollars(gross)}</h2>
+                <span className="small muted">Before Stripe’s fee (about 2.9% + 30¢ each).{e.status === 'cancelled' && paid.length > 0 ? ' This event is cancelled: members can refund themselves from the event page, or refund them here.' : ''}</span>
+                {tickets.length === 0 && <span className="small muted">No tickets sold yet.</span>}
+                {tickets.map((t) => (
+                  <div key={t.id} className="row small" style={{ justifyContent: 'space-between', gap: 8, flexWrap: 'wrap' }}>
+                    <Link href={`/admin/members/${t.user_id}`}>{t.name || 'Member'}</Link>
+                    <span className="muted">{dollars(t.amount_cents)}{t.livemode === false ? ' · test' : ''}</span>
+                    {t.status === 'refunded' ? <span className="muted">refunded</span>
+                      : owner ? <RefundTicket ticketId={t.id} label="Refund" confirmText={`Refund ${dollars(t.amount_cents)} to ${t.name || 'this member'}? Their spot opens up.`} />
+                      : <span style={{ color: 'var(--rise)' }}>paid</span>}
+                  </div>
+                ))}
+              </div>
+            )}
             <div className="card stack">
               <h2 style={{ margin: 0, fontSize: 16 }}>RSVPs · {going} / {e.capacity}</h2>
               {list.length === 0 && <span className="small muted">No RSVPs yet.</span>}

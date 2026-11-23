@@ -5,7 +5,7 @@ export type Doc = { title: string; eyebrow: string; summary: string; updated: st
 
 const COMPANY = 'ScoreDate, LLC';
 const ADDRESS = '1133 Broadway, Suite 1301, New York, NY 10010';
-const UPDATED = 'November 22, 2026';
+const UPDATED = 'November 23, 2026';
 const DRAFT = true; // flip to false once counsel has reviewed
 
 export const DOCS: Record<string, Doc> = {
@@ -67,6 +67,7 @@ export const DOCS: Record<string, Doc> = {
           '**Subscriptions renew automatically** at the end of each period unless you cancel at least 24 hours before it ends.',
           'If you subscribe through the **Apple App Store or Google Play**, that store bills you and handles cancellations and refunds under its own terms. Cancel in your device’s subscription settings. Deleting the app or your account does not cancel a store subscription.',
           'Add-ons (like Extra matches, Spotlight and Notes) are consumed when used and are non-refundable except where the law or the store requires.',
+          '**Event tickets** for in-person ScoreDate events are paid through Stripe, not the App Store. You get a full refund if you cancel at least as long before the event as shown on the event page, or if we cancel or reschedule the event. After that, tickets are non-refundable except where the law requires. A ticket is for you only and can’t be transferred or resold.',
           'Introductory or Founding Member offers apply only to eligible members and only as described when offered.',
           '**Founding Member price:** Founding Members get six months of Membership at no charge, starting when their account becomes active. After that, they can subscribe to Membership at the Founding Member price ($9.99 a month) through the App Store. The Founding Member price lasts for as long as that subscription stays active; if it is cancelled and expires, or isn’t started within 30 days after the free months end, the Founding Member price is no longer available and regular prices apply. Upgrading to another plan doesn’t end it.',
           '**Founding Lifetime:** a limited number of one-time Founding Lifetime purchases may be offered. Founding Lifetime gives you the features of the Premium plan for as long as ScoreDate operates the Service, with no renewals. It is personal to your account and can’t be transferred. It doesn’t change these Terms: we can still suspend or remove an account that breaks them, and we may change what Premium includes over time. If ScoreDate stops operating the Service, Founding Lifetime ends with it. Refunds are handled by Apple under its policies.',
@@ -148,6 +149,7 @@ export const DOCS: Record<string, Doc> = {
           'Error reports when something breaks on our servers: the page, the error message and the time. These don’t include your messages.',
           'If you allow notifications in the ScoreDate app, a push token from Apple or Google so we can deliver them.',
           'Purchase records from Apple, Google and RevenueCat: product, price, store and renewal status. We never see your card number.',
+          'Event ticket purchases through Stripe: the event, amount, date and any refund. Stripe handles your card and billing details; we never see your full card number.',
         ] },
       ] },
       { id: 'sensitive', h: 'Sensitive information', body: [
@@ -185,6 +187,7 @@ export const DOCS: Record<string, Doc> = {
           'Resend (all ScoreDate emails, including sign-in, confirmation and password-reset emails), Google Firebase Cloud Messaging and Apple Push Notification service (app notifications), and web push services operated by your browser or phone maker;',
           'Google Maps Platform (address search, maps, and place photos, hours and links for date spots, loaded from Google when you view them);',
           'Apple, Google and RevenueCat (subscriptions and purchases);',
+          'Stripe (payments for event tickets; Stripe receives your email, card and billing details and uses them under its own privacy policy, including to prevent fraud);',
           'CARTO and OpenStreetMap (map tiles; they see that a map was loaded, not who you are);',
           'Shown (website metrics on our public waitlist pages only, never in the app or your account).',
           'Anthropic (AI conversation ideas, only if you and the other member both turn them on: first names, prompts, NYC spots, song, job and neighborhood are sent to write suggestions; never your credit band, messages, photos or contact details, and not used to train AI models).',

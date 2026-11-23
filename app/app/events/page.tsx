@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import EventsSwitch from '@/components/EventsSwitch';
 import { requireMember } from '@/lib/session';
-import { countdown, dayParts, eventImage, timeOnly, type EventRow } from '@/lib/events';
+import { countdown, dayParts, eventImage, timeOnly, type EventRow, dollars } from '@/lib/events';
 import { getReserveVisible } from '@/lib/reserve';
 
 export const dynamic = 'force-dynamic';
@@ -30,7 +30,8 @@ export default async function Events() {
       : r === 'going' ? <span className="event-chip go">Going</span>
       : r === 'waitlist' ? <span className="event-chip">Waitlist</span>
       : e.founders_only ? <span className="event-chip gold">Founding Members</span>
-      : early ? <span className="event-chip">{reserve ? 'Reserve first' : 'Opening soon'}</span> : null;
+      : early ? <span className="event-chip">{reserve ? 'Reserve first' : 'Opening soon'}</span>
+      : (e.ticket_cents ?? 0) > 0 ? <span className="event-chip">{dollars(e.ticket_cents!)}</span> : null;
   };
 
   return (
@@ -74,7 +75,7 @@ export default async function Events() {
               <div className="stack" style={{ gap: 4, minWidth: 0, flex: 1 }}>
                 <span className="row" style={{ justifyContent: 'space-between', gap: 8 }}><span className="mono small" style={{ color: 'var(--gold-light)' }}>{d.weekday} · {timeOnly(e.starts_at)}</span>{badge(e)}</span>
                 <span className="serif" style={{ fontSize: 22, lineHeight: 1.1 }}>{e.title}</span>
-                <span className="small muted" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.venue} · {n} going{e.price_note ? ` · ${e.price_note}` : ''}</span>
+                <span className="small muted" style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{e.venue} · {n} going{(e.ticket_cents ?? 0) > 0 ? ` · ${dollars(e.ticket_cents!)}` : e.price_note ? ` · ${e.price_note}` : ''}</span>
                 {matchGoing[e.id] > 0 && <span className="small" style={{ color: 'var(--gold-light)' }}>♥ {matchGoing[e.id]} of your matches going</span>}
               </div>
             </Link>
