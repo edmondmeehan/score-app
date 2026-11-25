@@ -6,7 +6,7 @@ import { trackLead } from './AdPixels';
 
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://www.scoredate.app').replace(/\/$/, '');
 
-export default function JoinedCard({ eventId, message, code, token, position, founder, founderReason }: { eventId?: string; message: string; code: string; token: string; position: number | null; founder: boolean; founderReason: string | null }) {
+export default function JoinedCard({ eventId, message, code, token, founder, founderReason }: { eventId?: string; message: string; code: string; token: string; position?: number | null; founder: boolean; founderReason: string | null }) {
   const url = `${SITE}/?ref=${code}`;
   useEffect(() => { if (eventId) trackLead(eventId); }, [eventId]);
   return (
@@ -15,7 +15,6 @@ export default function JoinedCard({ eventId, message, code, token, position, fo
         <span className="eyebrow">You&apos;re on the list</span>
         {founder && <FounderBadge size="md" />}
       </div>
-      {position ? <p className="serif" style={{ fontSize: 40, margin: 0, lineHeight: 1 }}>#{position.toLocaleString('en-US')} <span className="muted" style={{ fontSize: 18 }}>in line</span></p> : null}
       <p style={{ margin: 0, lineHeight: 1.5 }}>{message}</p>
       <div className="stack" style={{ gap: 6 }}>
         <strong>Move up the list</strong>

@@ -101,13 +101,13 @@ export const templates = {
         : `${d.referrals_needed} more ${d.referrals_needed === 1 ? 'friend' : 'friends'} and you’re a Founding Member: a badge on your profile, first in line, and extra invites.`;
     return {
       subject: d.unlocked_founder ? 'You’re a ScoreDate Founding Member' : `${who} joined with your link`,
-      preheader: d.position ? `You moved up to #${d.position.toLocaleString('en-US')} on the waitlist.` : `You moved up ${d.spots} spots on the waitlist.`,
+      preheader: `You moved up ${d.spots} spots on the waitlist.`,
       eyebrow: 'Waitlist',
       heading: d.unlocked_founder ? 'You’re a Founding Member.' : 'You moved up.',
       kind: 'transactional',
       blocks: [
         { p: `${hi(d.first_name)} ${who} just joined the ScoreDate waitlist with your link, so you moved up ${d.spots} spots.` },
-        { facts: [...(d.position ? [['Your spot', `#${d.position.toLocaleString('en-US')}`] as [string, string]] : []), ['Friends joined', String(d.referrals)]] },
+        { facts: [['Friends joined', String(d.referrals)]] },
         { p: progress },
         { button: { label: 'Share my link again', url: d.share_url } },
         { note: `Your link: ${d.share_url}` },
@@ -134,7 +134,7 @@ export const templates = {
           ? [
               { p: `${hi(d.first_name)} thanks for signing up. ScoreDate sends invites in drops every two weeks, and we'll email you the moment yours is ready.` },
               ...share,
-              { facts: [['Area', d.place], ...(d.position ? [['Your spot', `#${d.position.toLocaleString('en-US')}`] as [string, string]] : []), ['Age', '25 and older']] },
+              { facts: [['Area', d.place], ['Age', '25 and older']] },
               { note: 'Every member verifies their ID and a live selfie. You’ll also share your credit band: a range, never the number, and every band is welcome.' },
             ]
           : [
@@ -517,8 +517,8 @@ export type TemplateName = keyof typeof templates;
 
 /** Sample data for the admin preview page. */
 export const SAMPLES: { [K in TemplateName]: Parameters<(typeof templates)[K]>[0] } = {
-  waitlist_joined: { first_name: 'Nadia', place: 'Williamsburg & Greenpoint', open: true, share_url: `${SITE_URL}/w/KH2KVJ`, position: 214, founder: true },
-  waitlist_referral: { first_name: 'Nadia', friend: 'Priya', position: 187, referrals: 3, referrals_needed: 0, founder: true, unlocked_founder: true, spots: 5, share_url: `${SITE_URL}/w/KH2KVJ` },
+  waitlist_joined: { first_name: 'Nadia', place: 'Williamsburg & Greenpoint', open: true, share_url: `${SITE_URL}/w/KH2KVJ`, founder: true },
+  waitlist_referral: { first_name: 'Nadia', friend: 'Priya', referrals: 3, referrals_needed: 0, founder: true, unlocked_founder: true, spots: 5, share_url: `${SITE_URL}/w/KH2KVJ` },
   notify_area: { first_name: 'Nadia', zip: '07030' },
   invite: { first_name: 'Nadia', code: 'SCR-7KQ2-M9', days: 14, inviter: null },
   date_confirmed: { first_name: 'Nadia', other_name: 'Owen', place: 'Bar Pisellino', address: '52 Grove St, New York, NY 10014', when: 'Thu, Nov 12, 7:30 PM', conversation_id: '00000000-0000-0000-0000-000000000000' },

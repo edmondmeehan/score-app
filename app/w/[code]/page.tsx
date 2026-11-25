@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { showWaitlistPosition } from '@/lib/waitlistPosition';
 import { notFound } from 'next/navigation';
 import { supabaseAnon } from '@/lib/supabase/server';
 import { Logo } from '@/components/ui';
@@ -12,15 +11,15 @@ export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Your spot · ScoreDate', robots: { index: false } };
 
 type Status = {
-  first_name: string | null; status: string; share_code: string; position: number | null; total: number | null; referrals: number;
-  founder: boolean; founder_reason: string | null; referrals_needed: number; spots_per_referral: number; place: string; founder_spots_left: number; founder_spots: number;
+  first_name: string | null; status: string; share_code: string; referrals: number;
+  founder: boolean; founder_reason: string | null; referrals_needed: number; spots_per_referral: number; place: string;
 };
 
 export default async function Spot({ params }: { params: Promise<{ code: string }> }) {
   const { code } = await params;
   if (!/^[a-f0-9]{20}$/.test(code)) notFound();
   const sb = supabaseAnon();
-  const [{ data }, offer, showNumbers] = await Promise.all([sb.rpc('waitlist_status', { p_token: code }), getFounderOffer(sb), showWaitlistPosition(sb)]);
+  const [{ data }, offer] = await Promise.all([sb.rpc('waitlist_status', { p_token: code }), getFounderOffer(sb)]);
   const s = data as Status | null;
   if (!s) notFound();
   const url = `${SITE_URL}/?ref=${s.share_code}`;
@@ -38,20 +37,11 @@ export default async function Spot({ params }: { params: Promise<{ code: string 
       ) : (
         <div className="card stack" style={{ gap: 6 }}>
           <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-            <span className="small muted">{showNumbers ? 'Your place in line' : 'Your spot'}</span>
+            <span className="small muted">Your spot</span>
             {s.founder && <FounderBadge size="md" />}
           </div>
-          {showNumbers ? (
-            <>
-              <p className="serif" style={{ fontSize: 56, margin: 0, lineHeight: 1 }}>#{(s.position ?? 0).toLocaleString('en-US')}</p>
-              <span className="small muted">of {(s.total ?? 0).toLocaleString('en-US')} waiting · {s.referrals} friend{s.referrals === 1 ? '' : 's'} joined with your link</span>
-            </>
-          ) : (
-            <>
-              <p className="serif" style={{ fontSize: 34, margin: 0, lineHeight: 1.1 }}>You’re on the list.</p>
-              <span className="small muted">Invites go out in drops, neighborhood by neighborhood. Every friend who joins with your link moves you up. {s.referrals} friend{s.referrals === 1 ? '' : 's'} joined so far.</span>
-            </>
-          )}
+          <p className="serif" style={{ fontSize: 34, margin: 0, lineHeight: 1.1 }}>You’re on the list.</p>
+          <span className="small muted">Invites go out in drops, neighborhood by neighborhood. Every friend who joins with your link moves you up. {s.referrals} friend{s.referrals === 1 ? '' : 's'} joined so far.</span>
         </div>
       )}
 
@@ -66,7 +56,7 @@ export default async function Spot({ params }: { params: Promise<{ code: string 
           Founding Members get a badge on their profile, go first when invites go out, extra invites to bring friends, and invitations to Founding Members events{offer.enabled ? `, plus ${offer.intro.toLowerCase()} and Membership at ${offer.monthly} for as long as they stay subscribed` : ''}.
           {' '}Each friend who joins with your link also moves you up {s.spots_per_referral} spots.
         </span>
-        {s.founder_spots_left > 0 && <span className="small" style={{ color: 'var(--gold)' }}>{s.founder_spots_left} of {s.founder_spots} early founding spots left in {s.place}.</span>}
+        {!s.founder && <span className="small" style={{ color: 'var(--gold)' }}>Early founding spots in {s.place} are limited.</span>}
         <ShareInvite url={url} />
       </div>
       <span className="small muted">This page is private to you. Send the share link above, not this page’s address. We emailed you this page’s link so you can check back.</span>
