@@ -579,3 +579,16 @@ html.spotlit .btn:not(.ghost) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--g
 .release-tag { flex: none; font: 600 11px var(--sans); letter-spacing: .04em; padding: 3px 8px; border-radius: 999px; color: #fff; }
 .release-tag.staging { background: #c47a12; }
 .release-tag.live { background: #2e8b57; }
+
+/* Wide mode (iPhone Duo opened, or an iPhone app turned sideways): the tab bar becomes a vertical rail on the right,
+   just below the status bar, like Apple's own apps on iPhone Duo. App only; the website keeps the bottom bar.
+   The page column shifts left so the rail never covers it. */
+@media (min-width: 600px) {
+  html.native .tabbar { left: auto; bottom: auto; transform: none;
+    top: calc(16px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right));
+    width: 68px; flex-direction: column; justify-content: flex-start; gap: 6px; padding: 8px 6px; border-radius: 24px; }
+  html.native .tabbar a, html.native .tabbar.icons a { flex: none; min-height: 56px; }
+  html.native body:has(.tabbar) { padding-right: calc(92px + env(safe-area-inset-right)); }
+  html.native body:has(.tabbar) .phone { max-width: 560px; padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  html.native body:has(.tabbar) .season-banner { bottom: calc(16px + env(safe-area-inset-bottom)); left: calc(50% - 46px); }
+}
