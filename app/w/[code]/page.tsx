@@ -6,6 +6,7 @@ import ShareInvite from '@/components/ShareInvite';
 import FounderBadge from '@/components/FounderBadge';
 import { SITE_URL } from '@/lib/emails';
 import { getFounderOffer } from '@/lib/founderOffer';
+import CompleteApplication from './CompleteApplication';
 
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Your spot · ScoreDate', robots: { index: false } };
@@ -13,6 +14,7 @@ export const metadata = { title: 'Your spot · ScoreDate', robots: { index: fals
 type Status = {
   first_name: string | null; status: string; share_code: string; referrals: number;
   founder: boolean; founder_reason: string | null; referrals_needed: number; spots_per_referral: number; place: string;
+  approved?: boolean; instagram?: string | null; linkedin?: string | null; why?: string | null; has_photo?: boolean;
 };
 
 export default async function Spot({ params }: { params: Promise<{ code: string }> }) {
@@ -27,7 +29,7 @@ export default async function Spot({ params }: { params: Promise<{ code: string 
   return (
     <div className="phone" style={{ maxWidth: 560 }}>
       <Link href="/"><Logo /></Link>
-      <span className="eyebrow">{s.first_name ? `${s.first_name}'s spot` : 'Your spot'} · {s.place}</span>
+      <span className="eyebrow">{s.first_name ? `${s.first_name}'s application` : 'Your application'} · {s.place}</span>
       {invited ? (
         <div className="card gold stack">
           <p className="serif" style={{ fontSize: 34, margin: 0 }}>{s.status === 'joined' ? 'You’re in.' : 'Your invite is out.'}</p>
@@ -37,13 +39,16 @@ export default async function Spot({ params }: { params: Promise<{ code: string 
       ) : (
         <div className="card stack" style={{ gap: 6 }}>
           <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-            <span className="small muted">Your spot</span>
+            <span className="small muted">Your application</span>
             {s.founder && <FounderBadge size="md" />}
           </div>
-          <p className="serif" style={{ fontSize: 34, margin: 0, lineHeight: 1.1 }}>You’re on the list.</p>
-          <span className="small muted">Invites go out in drops, neighborhood by neighborhood. Every friend who joins with your link moves you up. {s.referrals} friend{s.referrals === 1 ? '' : 's'} joined so far.</span>
+          <p className="serif" style={{ fontSize: 34, margin: 0, lineHeight: 1.1 }}>{s.approved ? 'You’re approved.' : 'Under review.'}</p>
+          <span className="small muted">{s.approved
+            ? 'Your invite goes out when ScoreDate opens its next drop in your neighborhood. Watch your email.'
+            : 'Every application is reviewed by a person, neighborhood by neighborhood. We’ll email you if you’re invited.'} {s.referrals} friend{s.referrals === 1 ? '' : 's'} applied with your link so far.</span>
         </div>
       )}
+      {!invited && <CompleteApplication token={code} instagram={s.instagram ?? null} linkedin={s.linkedin ?? null} why={s.why ?? null} hasPhoto={Boolean(s.has_photo)} />}
 
       <div className="card stack" style={{ gap: 12 }}>
         <strong>{s.founder ? 'You’re a Founding Member' : s.referrals_needed > 0 ? `${s.referrals_needed} more friend${s.referrals_needed === 1 ? '' : 's'} to become a Founding Member` : 'Founding Member'}</strong>
@@ -54,7 +59,7 @@ export default async function Spot({ params }: { params: Promise<{ code: string 
         )}
         <span className="small muted">
           Founding Members get a badge on their profile, go first when invites go out, extra invites to bring friends, and invitations to Founding Members events{offer.enabled ? `, plus ${offer.intro.toLowerCase()} and Membership at ${offer.monthly} for as long as they stay subscribed` : ''}.
-          {' '}Each friend who joins with your link also moves you up {s.spots_per_referral} spots.
+          {' '}Friends who apply with your link also count in your favor when we review.
         </span>
         {!s.founder && <span className="small" style={{ color: 'var(--gold)' }}>Early founding spots in {s.place} are limited.</span>}
         <ShareInvite url={url} />

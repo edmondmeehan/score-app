@@ -12,21 +12,21 @@ export default function JoinedCard({ eventId, message, code, token, founder, fou
   return (
     <div className="card gold stack" style={{ gap: 14 }}>
       <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', gap: 8 }}>
-        <span className="eyebrow">You&apos;re on the list</span>
+        <span className="eyebrow">Application received</span>
         {founder && <FounderBadge size="md" />}
       </div>
       <p style={{ margin: 0, lineHeight: 1.5 }}>{message}</p>
       <div className="stack" style={{ gap: 6 }}>
-        <strong>Move up the list</strong>
+        <strong>Friends help</strong>
         <span className="small muted">
-          Every friend who joins with your link moves you up 5 spots.{' '}
+          Friends who apply with your link count in your favor when we review.{' '}
           {founder
             ? founderReason === 'early' ? 'You got one of the first founding spots in your neighborhood: up to 6 months of Membership free, then a locked-in Founding rate, plus a badge and first in line for invites.' : 'You’re a Founding Member: up to 6 months of Membership free, then a locked-in Founding rate.'
             : 'Bring 3 friends and you become a Founding Member: up to 6 months of Membership free, then a locked-in Founding rate, plus a badge and first in line for invites.'}
         </span>
       </div>
       <ShareInvite url={url} />
-      <a href={`/w/${token}`} className="small" style={{ color: 'var(--gold)' }}>Check your spot any time →</a>
+      <a href={`/w/${token}`} className="small" style={{ color: 'var(--gold)' }}>Your application page →</a>
     </div>
   );
 }

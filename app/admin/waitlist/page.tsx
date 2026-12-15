@@ -118,6 +118,7 @@ export default async function Waitlist({ searchParams }: { searchParams: Promise
       <section className="card scroll-x">
         <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: 12 }}>
           <h2 style={{ margin: 0, fontSize: 16 }}>Areas · {waitingTotal.toLocaleString()} waiting</h2>
+          <span className="small muted">Invite batches only go to <Link href="/admin/applications?tab=approved">approved applicants</Link>.</span>
           <span className="small muted">Everyone can join. You decide which areas get invites.</span>
         </div>
         <table className="data" style={{ minWidth: 760 }}>

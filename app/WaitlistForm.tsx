@@ -33,10 +33,14 @@ export default function WaitlistForm({ note = 'You’ll share your credit band, 
       <label className="field" style={{ gridColumn: '1 / -1' }}>Email<input className="input" name="email" type="email" required autoComplete="email" /></label>
       <ZipInput />
       <label className="field">What you do<input className="input" name="job" /></label>
+      <label className="field">Instagram<input className="input" name="instagram" placeholder="@yourhandle" autoCapitalize="none" autoCorrect="off" /></label>
+      <label className="field">LinkedIn (optional)<input className="input" name="linkedin" inputMode="url" placeholder="linkedin.com/in/…" autoCapitalize="none" /></label>
+      <label className="field" style={{ gridColumn: '1 / -1' }}>Why ScoreDate? (optional)<textarea className="input" name="why" rows={3} maxLength={400} placeholder="A line or two about you and what you’re looking for." /></label>
+      <label className="field" style={{ gridColumn: '1 / -1' }}>A photo of you<input type="file" name="photo" accept="image/jpeg,image/png,image/heic,image/webp" style={{ fontSize: 14 }} /><span className="small muted">Just you, face visible. Only the ScoreDate team sees it.</span></label>
       <Turnstile action="waitlist" key={state?.message || 'start'} />
       {state && !state.ok && <div className="notice error" style={{ gridColumn: '1 / -1' }}>{state.message}</div>}
-      <button className="btn" style={{ gridColumn: '1 / -1' }} disabled={pending}>{pending ? 'Adding you…' : 'Join the waitlist'}</button>
-      <p className="small muted" style={{ gridColumn: '1 / -1', margin: 0 }}>New York City opens first, then more areas. Members must be 25 or older. {note}</p>
+      <button className="btn" style={{ gridColumn: '1 / -1' }} disabled={pending}>{pending ? 'Sending…' : 'Apply to join'}</button>
+      <p className="small muted" style={{ gridColumn: '1 / -1', margin: 0 }}>Every application is reviewed by a person. New York City opens first, then more areas. Members must be 25 or older. {note}</p>
     </form>
   );
 }

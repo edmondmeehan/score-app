@@ -7,6 +7,7 @@ import { SITE_URL } from '@/lib/emails';
 import { sendEmail } from '@/lib/mailer';
 import { trackEvent } from '@/lib/track';
 import { newEventId, recordAttribution, sendMetaLead } from '@/lib/ads';
+import { saveApplication } from '@/lib/applications';
 
 export type Joined = { eventId: string; code: string; token: string; position: number | null; total: number | null; founder: boolean; founderReason: string | null; referred: boolean };
 export type WaitlistState =
@@ -54,9 +55,11 @@ export async function joinWaitlist(_: WaitlistState, form: FormData): Promise<Wa
   if (r.status === 'exists') {
     // Never show someone else's place in line on screen; email the owner of the address their own link.
     if (r.resend && r.status_token) after(() => sendEmail(email, 'waitlist_joined', { first_name: r.first_name ?? null, place, open, share_url: `${SITE_URL}/w/${r.status_token}`, again: true }));
-    return { ok: true, message: `You're already on the waitlist. We just emailed ${email} a link to check your spot and share your invite link.` };
+    return { ok: true, message: `You've already applied. We just emailed ${email} a link to your application page.` };
   }
   const shareUrl = `${SITE_URL}/w/${r.status_token}`;
+  // Application details (Instagram, LinkedIn, why, photo). A problem here never undoes the sign-up: they can finish on their page.
+  const appError = r.status_token ? await saveApplication(r.status_token, form).catch(() => 'Your photo didn’t upload.') : null;
   // Never show a place in line or list size: the public shouldn't be able to tell how big ScoreDate is.
   store.delete('score_ref');
   const eventId = newEventId();
@@ -73,9 +76,10 @@ export async function joinWaitlist(_: WaitlistState, form: FormData): Promise<Wa
   return {
     ok: true,
     joined,
-    message: open
-      ? `You're on the waitlist for ${place}. We sent a confirmation to ${email} and will email you when your invite is ready.`
-      : `You're on the waitlist. ScoreDate is opening in ${place} soon, and we'll email ${email} as soon as invites go out in your area.`,
+    message: (open
+      ? `Application received for ${place}. Every application is reviewed by a person, and we'll email ${email} if you're invited.`
+      : `Application received. ScoreDate is opening in ${place} soon; every application is reviewed by a person, and we'll email ${email} if you're invited.`)
+      + (appError ? ` (${appError} You can add it from your application page.)` : ''),
   };
 }
 

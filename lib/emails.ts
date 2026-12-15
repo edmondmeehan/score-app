@@ -118,27 +118,27 @@ export const templates = {
     const share: Block[] = d.share_url
       ? [
           { p: d.founder ? 'You’re a Founding Member: up to 6 months of Membership free, then a Founding rate of $9.99/month locked in for as long as you stay subscribed. You also get a badge on your profile and you’re first in line when invites go out.' : 'Want in sooner? Every friend who joins with your link moves you up 5 spots, and 3 friends makes you a Founding Member: up to 6 months of Membership free, then a locked-in Founding rate.' },
-          { button: { label: d.again ? 'See my spot' : 'Share my invite link', url: d.share_url } },
+          { button: { label: d.again ? 'Open my application' : 'Open my application', url: d.share_url } },
           { note: `Your link: ${d.share_url}` },
         ]
       : [];
     return {
-      subject: d.again ? 'Your ScoreDate waitlist link' : "You're on the ScoreDate waitlist",
+      subject: d.again ? 'Your ScoreDate application link' : 'We got your ScoreDate application',
       preheader: d.again ? 'Check your spot and share your invite link.' : d.open ? `Invites go out in drops every two weeks. ${d.place} is on the list.` : `We'll email you as soon as ScoreDate opens in ${d.place}.`,
-      eyebrow: `Waitlist · ${d.place}`,
-      heading: d.again ? 'Here’s your link.' : "You're on the list.",
+      eyebrow: `Application · ${d.place}`,
+      heading: d.again ? 'Here’s your link.' : 'Application received.',
       kind: 'transactional',
       blocks: d.again
         ? [{ p: `${hi(d.first_name)} you (or someone using your email) tried to join again. You’re already on the list, and nothing changed.` }, ...share]
         : d.open
           ? [
-              { p: `${hi(d.first_name)} thanks for signing up. ScoreDate sends invites in drops every two weeks, and we'll email you the moment yours is ready.` },
+              { p: `${hi(d.first_name)} thanks for applying. Every application is reviewed by a person, and invites go out in drops. We'll email you if you're invited. If you haven't added your Instagram and a photo yet, you can do it from your application page.` },
               ...share,
               { facts: [['Area', d.place], ['Age', '25 and older']] },
               { note: 'Every member verifies their ID and a live selfie. You’ll also share your credit band: a range, never the number, and every band is welcome.' },
             ]
           : [
-              { p: `${hi(d.first_name)} thanks for signing up. ScoreDate is opening in New York City first and expanding area by area. You're on the list for ${d.place}, and we'll email you as soon as invites go out there.` },
+              { p: `${hi(d.first_name)} thanks for applying. ScoreDate is opening in New York City first and expanding area by area. Your application for ${d.place} is in, and every one is reviewed by a person before invites go out there.` },
               ...share,
               { facts: [['Area', d.place], ['Status', 'Opening soon'], ['Age', '25 and older']] },
             ],

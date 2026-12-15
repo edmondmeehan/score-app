@@ -5,7 +5,7 @@ export type Doc = { title: string; eyebrow: string; summary: string; updated: st
 
 const COMPANY = 'ScoreDate, LLC';
 const ADDRESS = '1133 Broadway, Suite 1301, New York, NY 10010';
-const UPDATED = 'November 23, 2026';
+const UPDATED = 'December 14, 2026';
 const DRAFT = true; // flip to false once counsel has reviewed
 
 export const DOCS: Record<string, Doc> = {
@@ -27,7 +27,7 @@ export const DOCS: Record<string, Doc> = {
           'not have been removed from ScoreDate before, unless we’ve said in writing you can come back;',
           'be single or in an arrangement where dating is honest and consensual for everyone involved.',
         ] },
-        'Membership is by invitation. Joining the waitlist does not guarantee an invite, and we decide who receives invites and when.',
+        'Membership is by invitation. Every application is reviewed, applying does not guarantee an invite, and we decide who receives invites and when.',
       ] },
       { id: 'verification', h: 'Verification', body: [
         'ScoreDate is built on verification. Before you can match or message, we ask you to:',
@@ -119,7 +119,7 @@ export const DOCS: Record<string, Doc> = {
       { id: 'collect', h: 'What we collect', body: [
         { h3: 'You give us' },
         { ul: [
-          'Waitlist details: name, email, zip code, what you do, and an invite or referral code if you have one.',
+          'Your application to join: name, email, zip code, what you do, an invite or referral code if you have one, and, if you add them, your Instagram handle, LinkedIn link, a short note on why you want to join and a photo. Only the ScoreDate team sees your application; we use it to decide whether to invite you.',
           'Account and profile: name, birth year, gender, who you’d like to meet, photos, job, neighborhood, prompts, money values, optional song and Instagram handle.',
           'Messages, photos you send in chat, reactions to messages, Notes, likes, date plans and event RSVPs you send through ScoreDate.',
           'At events: when your member pass is scanned at the door (check-in), the people you tap a heart on (kept private unless they tap you too, which opens a chat), hellos you send to members who are there, and whether you chose “Hide me” for that event. Only checked-in or going members who match your preferences can see you, and never across a block.',
@@ -208,7 +208,7 @@ export const DOCS: Record<string, Doc> = {
           'Profile views and screenshot events: kept while your account is open, and erased with it.',
           'Chat photos and message reactions: kept with the conversation, and erased when your account is deleted.',
           'Event check-ins, hearts and hellos: kept with the event’s history, and erased when your account is deleted.',
-          'Waitlist entries: until you join, ask us to remove you, or we close the waitlist.',
+          'Applications (including the photo): until you ask us to remove them, or we close applications.',
         ] },
       ] },
       { id: 'rights', h: 'Your rights and choices', body: [
