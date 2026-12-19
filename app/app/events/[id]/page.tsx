@@ -10,6 +10,8 @@ import { approx, countdown, dayParts, dollars, eventImage, refundWindow, timeOnl
 import { confirmCheckout } from '@/lib/tickets';
 import { BuyTicket, RefundTicket } from './TicketButtons';
 import EventMapAuto from '@/components/EventMapAuto';
+import NewWindowLink from '@/components/NewWindowLink';
+import { calendarUrl } from '@/lib/calendarToken';
 import { BANDS, type Band } from '@/lib/types';
 
 export const dynamic = 'force-dynamic';
@@ -86,7 +88,7 @@ export default async function EventPage({ params, searchParams }: { params: Prom
         <div className="stack" style={{ gap: 4, minWidth: 0 }}>
           <strong>{timeOnly(e.starts_at)}{e.ends_at ? ` – ${timeOnly(e.ends_at)}` : ''}</strong>
           <span className="small muted">{[priceLabel, e.price_note, e.dress_code ? `Dress: ${e.dress_code}` : null, e.host ? `Hosted by ${e.host}` : null].filter(Boolean).join(' · ') || when(e.starts_at)}</span>
-          {isGoing && <a className="small" href={`/app/events/${e.id}/ics`}>Add to calendar</a>}
+          {isGoing && <NewWindowLink className="small" href={calendarUrl(e.id, me.id, e.starts_at)}>Add to calendar</NewWindowLink>}
         </div>
       </div>
 
