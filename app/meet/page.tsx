@@ -38,7 +38,7 @@ export default async function Meet() {
           {deal.enabled && (
             <div className="card gold stack founder-offer" style={{ gap: 10, maxWidth: 520 }}>
               <span className="label" style={{ color: 'var(--gold-light)' }}>Founding Members · limited spots</span>
-              <span className="serif" style={{ fontSize: 28, lineHeight: 1.1 }}>Up to {deal.months} months of Membership free.</span>
+              <span className="serif" style={{ fontSize: 28, lineHeight: 1.1 }}>{deal.days} days of Membership free.</span>
               <span style={{ lineHeight: 1.5 }}>Then a Founding rate of <strong>{deal.price}/month</strong>, locked in for as long as you stay a member. Founding spots only go to people on the waitlist, so join now.</span>
               <a href="#founding" className="small" style={{ color: 'var(--gold)' }}>How to become a Founding Member</a>
             </div>
@@ -70,7 +70,7 @@ export default async function Meet() {
             <span className="eyebrow">Founding Members</span>
             <h2 className="serif" style={{ fontSize: 40, lineHeight: 1.05, margin: 0 }}>Get in early, pay less for as long as you stay.</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 16 }}>
-              <div className="card stack" style={{ gap: 6 }}><strong>Up to {deal.months} months free</strong><span className="small muted">Full Membership at no cost, starting when your account is verified and active.</span></div>
+              <div className="card stack" style={{ gap: 6 }}><strong>{deal.days} days free</strong><span className="small muted">Full Membership at no cost, starting when your account is verified and active.</span></div>
               <div className="card stack" style={{ gap: 6 }}><strong>{deal.price}/month after that</strong><span className="small muted">Your Founding rate, locked in for as long as you stay subscribed without a break.</span></div>
               <div className="card stack" style={{ gap: 6 }}><strong>A Founding badge</strong><span className="small muted">On your profile, plus first in line when invites go out and extra invites for friends.</span></div>
             </div>

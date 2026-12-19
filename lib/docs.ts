@@ -5,7 +5,7 @@ export type Doc = { title: string; eyebrow: string; summary: string; updated: st
 
 const COMPANY = 'ScoreDate, LLC';
 const ADDRESS = '1133 Broadway, Suite 1301, New York, NY 10010';
-const UPDATED = 'December 14, 2026';
+const UPDATED = 'December 19, 2026';
 const DRAFT = true; // flip to false once counsel has reviewed
 
 export const DOCS: Record<string, Doc> = {
@@ -69,7 +69,7 @@ export const DOCS: Record<string, Doc> = {
           'Add-ons (like Extra matches, Spotlight and Notes) are consumed when used and are non-refundable except where the law or the store requires.',
           '**Event tickets** for in-person ScoreDate events are paid through Stripe, not the App Store. You get a full refund if you cancel at least as long before the event as shown on the event page, or if we cancel or reschedule the event. After that, tickets are non-refundable except where the law requires. A ticket is for you only and can’t be transferred or resold.',
           'Introductory or Founding Member offers apply only to eligible members and only as described when offered.',
-          '**Founding Member price:** Founding Members get six months of Membership at no charge, starting when their account becomes active. After that, they can subscribe to Membership at the Founding Member price ($9.99 a month) through the App Store. The Founding Member price lasts for as long as that subscription stays active; if it is cancelled and expires, or isn’t started within 30 days after the free months end, the Founding Member price is no longer available and regular prices apply. Upgrading to another plan doesn’t end it.',
+          '**Founding Member price:** Founding Members get 14 days of Membership at no charge, starting when their account becomes active. After that, they can subscribe to Membership at the Founding Member price ($9.99 a month) through the App Store. The Founding Member price lasts for as long as that subscription stays active; if it is cancelled and expires, or isn’t started within 30 days after the free period ends, the Founding Member price is no longer available and regular prices apply. Upgrading to another plan doesn’t end it.',
           '**Founding Lifetime:** a limited number of one-time Founding Lifetime purchases may be offered. Founding Lifetime gives you the features of the Premium plan for as long as ScoreDate operates the Service, with no renewals. It is personal to your account and can’t be transferred. It doesn’t change these Terms: we can still suspend or remove an account that breaks them, and we may change what Premium includes over time. If ScoreDate stops operating the Service, Founding Lifetime ends with it. Refunds are handled by Apple under its policies.',
       ] },
         'If we change a price, we’ll tell you in advance, and the new price applies from your next renewal.',

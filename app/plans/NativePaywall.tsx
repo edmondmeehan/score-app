@@ -145,9 +145,9 @@ export default function NativePaywall({ userId, iosKey, androidKey, plans, curre
             {founder.rate === 'active' ? (
               <><strong>Your Founding price is locked in</strong><span className="small muted">Membership at {founder.price}/month for as long as you stay subscribed. Don’t let it lapse: if it ends, the Founding price can’t come back.</span></>
             ) : free ? (
-              <><strong>Membership is free until {dateLabel}</strong><span className="small muted">Then keep it for {founder.price}/month, for as long as you stay subscribed (regular price $24.99).{founder.can_lock ? '' : ' You can lock it in starting two weeks before your free months end.'}</span></>
+              <><strong>Membership is free until {dateLabel}</strong><span className="small muted">Then keep it for {founder.price}/month, for as long as you stay subscribed (regular price $24.99).{founder.can_lock ? '' : ''}</span></>
             ) : (
-              <><strong>Keep Membership for {founder.price}/month</strong><span className="small muted">Your free months have ended. Your Founding price is still here for a few more weeks.</span></>
+              <><strong>Keep Membership for {founder.price}/month</strong><span className="small muted">Your free 14 days have ended. Your Founding price is still here for a few more weeks.</span></>
             )}
             {founder.can_lock && founder.rate !== 'active' && fp && (
               <button className="btn block" disabled={Boolean(busy)} onClick={() => buy(FOUNDER_PRODUCT)}>{busy === FOUNDER_PRODUCT ? 'Opening the App Store…' : `Lock in ${fp.price}/month`}</button>

@@ -21,8 +21,8 @@ export default function JoinedCard({ eventId, message, code, token, founder, fou
         <span className="small muted">
           Friends who apply with your link count in your favor when we review.{' '}
           {founder
-            ? founderReason === 'early' ? 'You got one of the first founding spots in your neighborhood: up to 6 months of Membership free, then a locked-in Founding rate, plus a badge and first in line for invites.' : 'You’re a Founding Member: up to 6 months of Membership free, then a locked-in Founding rate.'
-            : 'Bring 3 friends and you become a Founding Member: up to 6 months of Membership free, then a locked-in Founding rate, plus a badge and first in line for invites.'}
+            ? founderReason === 'early' ? 'You got one of the first founding spots in your neighborhood: 14 days of Membership free, then a locked-in Founding rate, plus a badge and first in line for invites.' : 'You’re a Founding Member: 14 days of Membership free, then a locked-in Founding rate.'
+            : 'Bring 3 friends and you become a Founding Member: 14 days of Membership free, then a locked-in Founding rate, plus a badge and first in line for invites.'}
         </span>
       </div>
       <ShareInvite url={url} />
