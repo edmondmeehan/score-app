@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { requireStaff } from '@/lib/session';
 import { applicationPhotoUrls } from '@/lib/applications';
 import FounderBadge from '@/components/FounderBadge';
-import { reviewApplication } from './actions';
+import { reviewApplication, type Decision } from './actions';
 
 export const dynamic = 'force-dynamic';
 
@@ -56,15 +56,15 @@ export default async function Applications({ searchParams }: { searchParams: Pro
             </div>
             {a.why && <p className="small" style={{ margin: 0, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>“{a.why}”</p>}
             {a.reviewed_by && <span className="small muted">{a.review_status} by {a.reviewed_by}{a.reviewed_at ? ` · ${when(a.reviewed_at)}` : ''}{a.review_note ? ` · ${a.review_note}` : ''}</span>}
-            <form action={reviewApplication} className="stack" style={{ gap: 8 }}>
+            <form action={reviewApplication.bind(null, a.review_status as Decision)} className="stack" style={{ gap: 8 }}>
               <input type="hidden" name="id" value={a.id} />
               <input type="hidden" name="tab" value={tab} />
               <input className="input" name="note" placeholder="Private note (optional)" maxLength={300} defaultValue={a.review_note || ''} style={{ fontSize: 13, padding: '8px 12px' }} />
               <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-                {a.review_status !== 'approved' && <button className="btn sm" name="decision" value="approved">Approve</button>}
-                {a.review_status !== 'hold' && <button className="btn ghost sm" name="decision" value="hold">Hold</button>}
-                {a.review_status !== 'declined' && <button className="btn ghost sm" name="decision" value="declined">Decline</button>}
-                {a.review_status !== 'pending' && <button className="btn ghost sm" name="decision" value="pending">Back to review</button>}
+                {a.review_status !== 'approved' && <button className="btn sm" formAction={reviewApplication.bind(null, 'approved')}>Approve</button>}
+                {a.review_status !== 'hold' && <button className="btn ghost sm" formAction={reviewApplication.bind(null, 'hold')}>Hold</button>}
+                {a.review_status !== 'declined' && <button className="btn ghost sm" formAction={reviewApplication.bind(null, 'declined')}>Decline</button>}
+                {a.review_status !== 'pending' && <button className="btn ghost sm" formAction={reviewApplication.bind(null, 'pending')}>Back to review</button>}
               </div>
             </form>
           </div>
