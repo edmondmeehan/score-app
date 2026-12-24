@@ -10,13 +10,13 @@ type App = {
   id: string; first_name: string | null; last_name: string | null; email: string; zip: string | null; place: string | null; job: string | null;
   instagram: string | null; linkedin: string | null; why: string | null; photo_path: string | null; founder: boolean; referrals: number;
   review_status: 'pending' | 'approved' | 'hold' | 'declined'; review_note: string | null; reviewed_by: string | null; reviewed_at: string | null;
-  created_at: string; referred_by: string | null;
+  created_at: string; referred_by: string | null; status: string; invite_code: string | null; decision_emailed: string | null;
 };
 const TABS = [['pending', 'To review'], ['hold', 'On hold'], ['approved', 'Approved'], ['declined', 'Declined']] as const;
 const when = (d: string) => new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'America/New_York' });
 const liUrl = (s: string) => (/^https?:\/\//.test(s) ? s : `https://${s}`);
 
-export default async function Applications({ searchParams }: { searchParams: Promise<{ tab?: string; error?: string }> }) {
+export default async function Applications({ searchParams }: { searchParams: Promise<{ tab?: string; error?: string; ok?: string }> }) {
   const sp = await searchParams;
   const tab = TABS.some(([k]) => k === sp.tab) ? sp.tab! : 'pending';
   const { supabase } = await requireStaff();
@@ -27,8 +27,9 @@ export default async function Applications({ searchParams }: { searchParams: Pro
   return (
     <>
       <h1 className="serif" style={{ fontSize: 44 }}>Applications</h1>
-      <p className="muted" style={{ margin: 0 }}>Everyone who applies lands here. Approve the people you want; invite batches in <Link href="/admin/waitlist">Waitlist &amp; invites</Link> only go to approved applicants. Applicants are never told they were declined: their page keeps saying “under review”.</p>
-      {(error || sp.error) && <div className="notice error">{sp.error || error?.message}{/function|schema cache/i.test(error?.message || '') ? ' Run migration 0092 first.' : ''}</div>}
+      <p className="muted" style={{ margin: 0 }}>Everyone who applies lands here. <strong>Approve</strong> creates their invite code and emails it right away. <strong>Decline</strong> emails a kind “not right now”. Hold and Back to review send nothing. Preview both emails in <Link href="/admin/emails">Emails</Link>.</p>
+      {(error || sp.error) && <div className="notice error">{sp.error || error?.message}{/function|schema cache/i.test(error?.message || '') ? ' Run migrations 0092 and 0095 first.' : ''}</div>}
+      {sp.ok && <div className="notice">{sp.ok}</div>}
       <div className="seg-switch">
         {TABS.map(([k, label]) => <Link key={k} href={`/admin/applications?tab=${k}`} className={k === tab ? 'on' : ''}>{label} · {res.counts?.[k] ?? 0}</Link>)}
       </div>
@@ -56,6 +57,9 @@ export default async function Applications({ searchParams }: { searchParams: Pro
             </div>
             {a.why && <p className="small" style={{ margin: 0, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>“{a.why}”</p>}
             {a.reviewed_by && <span className="small muted">{a.review_status} by {a.reviewed_by}{a.reviewed_at ? ` · ${when(a.reviewed_at)}` : ''}{a.review_note ? ` · ${a.review_note}` : ''}</span>}
+            {a.status === 'invited' ? (
+              <span className="small" style={{ color: 'var(--gold)' }}>Invite sent · code {a.invite_code}</span>
+            ) : (
             <form action={reviewApplication.bind(null, a.review_status as Decision)} className="stack" style={{ gap: 8 }}>
               <input type="hidden" name="id" value={a.id} />
               <input type="hidden" name="tab" value={tab} />
@@ -67,6 +71,7 @@ export default async function Applications({ searchParams }: { searchParams: Pro
                 {a.review_status !== 'pending' && <button className="btn ghost sm" formAction={reviewApplication.bind(null, 'pending')}>Back to review</button>}
               </div>
             </form>
+            )}
           </div>
         ))}
       </div>

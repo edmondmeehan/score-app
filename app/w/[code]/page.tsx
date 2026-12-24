@@ -14,7 +14,7 @@ export const metadata = { title: 'Your spot · ScoreDate', robots: { index: fals
 type Status = {
   first_name: string | null; status: string; share_code: string; referrals: number;
   founder: boolean; founder_reason: string | null; referrals_needed: number; spots_per_referral: number; place: string;
-  approved?: boolean; instagram?: string | null; linkedin?: string | null; why?: string | null; has_photo?: boolean;
+  approved?: boolean; declined?: boolean; instagram?: string | null; linkedin?: string | null; why?: string | null; has_photo?: boolean;
 };
 
 export default async function Spot({ params }: { params: Promise<{ code: string }> }) {
@@ -42,13 +42,15 @@ export default async function Spot({ params }: { params: Promise<{ code: string 
             <span className="small muted">Your application</span>
             {s.founder && <FounderBadge size="md" />}
           </div>
-          <p className="serif" style={{ fontSize: 34, margin: 0, lineHeight: 1.1 }}>{s.approved ? 'You’re approved.' : 'Under review.'}</p>
-          <span className="small muted">{s.approved
+          <p className="serif" style={{ fontSize: 34, margin: 0, lineHeight: 1.1 }}>{s.declined ? 'Not this time.' : s.approved ? 'You’re approved.' : 'Under review.'}</p>
+          <span className="small muted">{s.declined
+            ? 'We aren’t able to offer you a spot right now. Spots change as ScoreDate grows, and you’re welcome to apply again in the future.'
+            : s.approved
             ? 'Your invite goes out when ScoreDate opens its next drop in your neighborhood. Watch your email.'
             : 'Every application is reviewed by a person, neighborhood by neighborhood. We’ll email you if you’re invited.'} {s.referrals} friend{s.referrals === 1 ? '' : 's'} applied with your link so far.</span>
         </div>
       )}
-      {!invited && <CompleteApplication token={code} instagram={s.instagram ?? null} linkedin={s.linkedin ?? null} why={s.why ?? null} hasPhoto={Boolean(s.has_photo)} />}
+      {!invited && !s.declined && <CompleteApplication token={code} instagram={s.instagram ?? null} linkedin={s.linkedin ?? null} why={s.why ?? null} hasPhoto={Boolean(s.has_photo)} />}
 
       <div className="card stack" style={{ gap: 12 }}>
         <strong>{s.founder ? 'You’re a Founding Member' : s.referrals_needed > 0 ? `${s.referrals_needed} more friend${s.referrals_needed === 1 ? '' : 's'} to become a Founding Member` : 'Founding Member'}</strong>

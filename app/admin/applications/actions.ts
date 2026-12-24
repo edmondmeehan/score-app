@@ -2,6 +2,7 @@
 import { redirect } from 'next/navigation';
 import { revalidatePath } from 'next/cache';
 import { supabaseServer } from '@/lib/supabase/server';
+import { sendEmail } from '@/lib/mailer';
 
 const DECISIONS = ['approved', 'hold', 'declined', 'pending'] as const;
 export type Decision = (typeof DECISIONS)[number];
@@ -12,8 +13,23 @@ export async function reviewApplication(decision: Decision, form: FormData) {
   const id = String(form.get('id') || '');
   if (!DECISIONS.includes(decision)) redirect(`/admin/applications?error=${encodeURIComponent('Tap Approve, Hold or Decline.')}`);
   const tab = String(form.get('tab') || 'pending');
-  const { error } = await supabase.rpc('staff_review_application', { p_id: id, p_decision: decision, p_note: String(form.get('note') || '') });
+  const { data, error } = await supabase.rpc('staff_review_application', { p_id: id, p_decision: decision, p_note: String(form.get('note') || '') });
   revalidatePath('/admin/applications');
   if (error) redirect(`/admin/applications?tab=${tab}&error=${encodeURIComponent(error.message)}`);
-  redirect(`/admin/applications?tab=${tab}#next`);
+  // Approve emails the invite code (plus the app link once it's set); Decline emails a kind "not right now". Once each.
+  const r = (data || {}) as { send?: boolean; email?: string; first_name?: string | null; code?: string | null; days?: number };
+  let note = '';
+  if (r.send && r.email) {
+    let sent: { ok: boolean; error?: string };
+    if (decision === 'approved' && r.code) {
+      const { data: cfg } = await supabase.from('app_config').select('value').eq('key', 'app_store_url').maybeSingle();
+      const appUrl = typeof cfg?.value === 'string' && /^https:\/\//.test(cfg.value) ? cfg.value : null;
+      sent = await sendEmail(r.email, 'application_approved', { first_name: r.first_name, code: r.code, days: r.days || 14, app_url: appUrl });
+    } else {
+      sent = await sendEmail(r.email, 'application_declined', { first_name: r.first_name });
+    }
+    note = sent.ok ? `&ok=${encodeURIComponent(`${decision === 'approved' ? 'Approved' : 'Declined'}: email sent to ${r.email}.`)}`
+      : `&error=${encodeURIComponent(`Saved, but the email to ${r.email} didn’t send: ${sent.error || 'unknown error'}`)}`;
+  }
+  redirect(`/admin/applications?tab=${tab}${note}#next`);
 }

@@ -171,6 +171,34 @@ export const templates = {
     ],
   }) satisfies Email,
 
+  application_approved: (d: { first_name?: string | null; code: string; days: number; app_url?: string | null }) => ({
+    subject: 'You’re approved for ScoreDate',
+    preheader: `Your invite code is inside. It’s good for ${d.days} days.`,
+    eyebrow: 'Application approved',
+    heading: "You're in.",
+    kind: 'transactional',
+    blocks: [
+      { p: `${hi(d.first_name)} we reviewed your application and we’d love to have you. ScoreDate is invite-only dating for grown-ups who follow through, and this is your personal invite code.` },
+      { code: d.code, caption: `Good for ${d.days} days · one use` },
+      { button: { label: 'Accept your invite', url: `${SITE_URL}/join?code=${encodeURIComponent(d.code)}` } },
+      ...(d.app_url ? [{ p: 'ScoreDate is best on your iPhone. Download the app, then enter your code to get started.' }, { button: { label: 'Download the iPhone app', url: d.app_url } }] as Block[] : []),
+      { p: 'Joining takes about ten minutes: the basics, a quick ID and selfie check, your credit band, a short money-values quiz and your photos.' },
+    ],
+  }) satisfies Email,
+
+  application_declined: (d: { first_name?: string | null }) => ({
+    subject: 'An update on your ScoreDate application',
+    preheader: 'Thank you for applying.',
+    eyebrow: 'Your application',
+    heading: 'Not this time.',
+    kind: 'transactional',
+    blocks: [
+      { p: `${hi(d.first_name)} thank you for applying to ScoreDate. We review every application by hand and open a limited number of spots in each neighborhood, and we aren’t able to offer you one right now.` },
+      { p: 'This isn’t a judgment of you. Spots change as ScoreDate grows, and you’re welcome to apply again in the future.' },
+      { note: 'Questions? Reply to this email and a person on our team will read it.' },
+    ],
+  }) satisfies Email,
+
   magic_link: (d: { url: string }) => ({
     subject: 'Your ScoreDate sign-in link',
     preheader: 'This link works once and expires in one hour.',
@@ -521,6 +549,8 @@ export const SAMPLES: { [K in TemplateName]: Parameters<(typeof templates)[K]>[0
   waitlist_referral: { first_name: 'Nadia', friend: 'Priya', referrals: 3, referrals_needed: 0, founder: true, unlocked_founder: true, spots: 5, share_url: `${SITE_URL}/w/KH2KVJ` },
   notify_area: { first_name: 'Nadia', zip: '07030' },
   invite: { first_name: 'Nadia', code: 'SCR-7KQ2-M9', days: 14, inviter: null },
+  application_approved: { first_name: 'Nadia', code: 'SCR-7KQ2-M9', days: 14, app_url: 'https://apps.apple.com/app/id6832414879' },
+  application_declined: { first_name: 'Nadia' },
   date_confirmed: { first_name: 'Nadia', other_name: 'Owen', place: 'Bar Pisellino', address: '52 Grove St, New York, NY 10014', when: 'Thu, Nov 12, 7:30 PM', conversation_id: '00000000-0000-0000-0000-000000000000' },
   magic_link: { url: `${SITE_URL}/auth/callback?code=example` },
   auth_confirm: { url: `${SITE_URL}/auth/callback?code=example` },
@@ -554,6 +584,8 @@ export const TEMPLATE_INFO: Record<TemplateName, { label: string; when: string; 
   waitlist_referral: { label: 'Waitlist: a friend joined with your link', when: 'Someone joins with a waitlist member’s link (their new spot, and the Founding Member news at 3 friends)', live: true },
   notify_area: { label: 'Notify me (legacy)', when: 'Not used now: everyone goes on the waitlist', live: false },
   invite: { label: 'Invite', when: 'Staff emails an invite from the waitlist', live: true },
+  application_approved: { label: 'Application approved', when: 'Staff taps Approve in Admin → Applications (creates the invite code and emails it; the app button shows once the App Store link is set)', live: true },
+  application_declined: { label: 'Application declined', when: 'Staff taps Decline in Admin → Applications (sent once per person)', live: true },
   date_confirmed: { label: 'Date confirmed + calendar invite', when: 'Both people, when a date is confirmed (with a .ics calendar file attached)', live: true },
   magic_link: { label: 'Sign-in link', when: 'Supabase · Magic Link template', live: false },
   auth_confirm: { label: 'Confirm email (first sign-in)', when: 'Supabase · Confirm signup template', live: false },
