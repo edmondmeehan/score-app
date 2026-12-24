@@ -68,7 +68,7 @@ export default async function Themes({ searchParams }: { searchParams: Promise<{
                 </div>
                 <label className="field">Banner (leave blank for no banner)<input className="input" name={`${s.key}_banner`} defaultValue={s.banner} maxLength={140} /></label>
                 {s.key === 'thanksgiving' && <span className="small muted">Leave dates as “auto” to follow Thanksgiving week each year (Monday to Sunday around the 4th Thursday of November).</span>}
-                <div><button className="btn ghost sm" formAction={previewSeason} name="key" value={s.key} formNoValidate>Preview on the site (just you, 1 hour)</button></div>
+                <div><button className="btn ghost sm" formAction={previewSeason.bind(null, s.key)} formNoValidate>Preview on the site (just you, 1 hour)</button></div>
               </section>
             );
           })}

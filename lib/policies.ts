@@ -73,7 +73,7 @@ export const PARTNERS_DEFAULT: PartnersPage = {
   eyebrow: 'Partnerships',
   title: 'Meet members who follow through.',
   intro: 'ScoreDate is invite-only dating for verified grown-ups who are serious about building a life. We partner with a small number of venues and brands members will love.',
-  facts: [['Verified', 'Every member verifies their ID and credit band'], ['25+', 'Members are 25 and older'], ['NYC first', 'Launching across the five boroughs']],
+  facts: [['Verified', 'Every member verifies their ID and shares a credit band'], ['25+', 'Members are 25 and older'], ['NYC first', 'Launching across the five boroughs']],
   ways: [
     ['Venues', 'Host a ScoreDate night. Supper clubs, wine bars, rooftops and listening rooms that want a full room of verified members on a quiet weeknight.'],
     ['Member perks', 'Offer something to members: a welcome drink, a tasting menu, early reservations. It shows up in the Discover tab with your name on it.'],

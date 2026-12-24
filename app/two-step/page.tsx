@@ -6,7 +6,7 @@ import TwoStep from './TwoStep';
 export const dynamic = 'force-dynamic';
 export const metadata = { title: 'Two-step sign-in · ScoreDate', robots: { index: false } };
 
-const safe = (n: string | undefined) => (n && n.startsWith('/') && !n.startsWith('//') ? n : '/app');
+const safe = (n: string | undefined) => (n && /^\/(?![\/\\])[^\x00-\x1f\\]*$/.test(n) ? n : '/app');
 
 /** Enter a two-step code, or set two-step up (required for staff, optional for members). */
 export default async function TwoStepPage({ searchParams }: { searchParams: Promise<{ next?: string; required?: string; setup?: string }> }) {

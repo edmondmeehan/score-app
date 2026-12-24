@@ -36,9 +36,9 @@ export async function saveSeasons(form: FormData) {
 }
 
 /** Preview a theme in your own browser only (1 hour). */
-export async function previewSeason(form: FormData) {
+export async function previewSeason(keyOrForm: string | FormData) {
   await requireStaff();
-  const key = String(form.get('key') || '');
+  const key = typeof keyOrForm === 'string' ? keyOrForm : String(keyOrForm.get('key') || '');
   const store = await cookies();
   if (!key) store.delete('score_season_preview');
   else store.set('score_season_preview', key, { path: '/', maxAge: 3600, sameSite: 'lax', secure: true, httpOnly: false });

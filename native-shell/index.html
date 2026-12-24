@@ -18,7 +18,8 @@
 <script>
   // A page can fail to load even with a good connection (a brief network hiccup or an interrupted page change).
   // If the phone is online, say so honestly and quietly try again once.
-  function retry() { if (history.length > 1) { history.back(); } else { location.href = 'https://www.scoredate.app/app'; } }
+  function retry() { location.replace('https://www.scoredate.app/app'); }
+  window.addEventListener('online', retry);
   if (navigator.onLine) {
     document.getElementById('t').textContent = 'That didn’t load';
     document.getElementById('m').textContent = 'Something went wrong loading ScoreDate. Trying again…';

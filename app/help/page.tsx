@@ -10,7 +10,7 @@ type QA = [string, React.ReactNode];
 const sections = (mode: CreditMode): { id: string; h: string; items: QA[] }[] => [
   { id: 'start', h: 'Getting started', items: [
     ['How do I join?', <>ScoreDate is invite-only. <Link href="/#invite">Join the waitlist</Link> or use an invite code from a member. Invites go out in drops as each area opens, starting with New York City.</>],
-    ['Who can join?', 'Adults 25 and older who live in an area we’ve opened. Everyone verifies a government ID, a live selfie and a credit band.'],
+    ['Who can join?', 'Adults 25 and older who live in an area we’ve opened. Everyone verifies a government ID and a live selfie, and shares a credit band.'],
     ['How do I move up the waitlist?', 'Share your invite link. Each friend who joins moves you up 5 spots, and 3 friends makes you a Founding Member.'],
   ] },
   { id: 'bands', h: 'Credit bands', items: [

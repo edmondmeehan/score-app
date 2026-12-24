@@ -1,3 +1,4 @@
+import { founderRateEvent } from '@/lib/founderRate';
 import 'server-only';
 import { getIntegration } from '@/lib/integrations';
 import { planFromEntitlements } from '@/lib/revenuecat';
@@ -41,7 +42,7 @@ export async function syncFromStore(userId: string): Promise<{ plan: string; add
   const founderSub = subs[FOUNDER_PRODUCT];
   if (founderSub?.expires_date) {
     const activeNow = new Date(founderSub.expires_date).getTime() > now;
-    await sb.rpc('founder_rate_event', { p_secret: secret, p_user: userId, p_active: activeNow }).then(() => null, () => null);
+    await founderRateEvent(userId, activeNow, founderSub.is_sandbox ? 'SANDBOX' : 'PRODUCTION').then(() => null, () => null);
   }
 
   // Founding Lifetime: owned forever, so Premium at least.

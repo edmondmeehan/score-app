@@ -44,7 +44,7 @@ export function TestBanner({ children }: { children: React.ReactNode }) {
 
 export function Steps({ at, of = 5 }: { at: number; of?: number }) {
   return (
-    <div className="row" style={{ gap: 6 }} aria-label={`Step ${at} of ${of}`}>
+    <div className="row" style={{ gap: 6 }} role="img" aria-label={`Step ${at} of ${of}`}>
       {Array.from({ length: of }, (_, i) => (
         <span key={i} style={{ flex: 1, height: 4, borderRadius: 4, background: i < at ? 'var(--gold)' : 'var(--line)' }} />
       ))}

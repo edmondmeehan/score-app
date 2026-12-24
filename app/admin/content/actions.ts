@@ -6,7 +6,7 @@ import { supabaseServer } from '@/lib/supabase/server';
 export async function savePost(form: FormData) {
   const supabase = await supabaseServer();
   const v = (k: string) => String(form.get(k) || '').trim();
-  const id = v('id');
+  const id = v('post_id');
   const back = id ? `/admin/content/${id}` : '/admin/content/new';
   if (v('url') && !/^https:\/\//.test(v('url'))) redirect(`${back}?error=` + encodeURIComponent('Links must start with https://'));
   const { data, error } = await supabase.rpc('staff_save_post', { p: {

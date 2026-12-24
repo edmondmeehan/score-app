@@ -23,6 +23,8 @@ export default async function Member({ params, searchParams }: { params: Promise
   const { data } = await supabase.from('profiles').select('*').eq('id', id).maybeSingle();
   const p = data as Profile | null;
   if (!p) notFound();
+  // A block hides the profile both ways, even from a direct link.
+  if (p.id !== me.id && (await supabase.rpc('blocked_between', { a: me.id, b: p.id })).data === true) notFound();
   const photos = (await photoUrls(supabase, [p.id]))[p.id] || [];
   const { data: social } = await supabase.from('profile_socials').select('instagram').eq('user_id', p.id).maybeSingle();
   const { data: inviter } = p.invited_by ? await supabase.from('profiles').select('first_name').eq('id', p.invited_by).maybeSingle() : { data: null };

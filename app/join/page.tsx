@@ -37,7 +37,7 @@ export default async function Join({ searchParams }: { searchParams: Promise<{ c
       {sp.error && <div className="notice error">{sp.error}</div>}
       <form action={saveInvite} className="stack">
         <label className="field">Invite code
-          <input className="input mono" name="code" defaultValue={sp.code || ''} placeholder="SCR-XXXX-XXX" required style={{ letterSpacing: '.18em', textAlign: 'center', fontSize: 20 }} />
+          <input className="input mono" name="code" defaultValue={sp.code || ''} placeholder="SCR-XXXX-XXX" required autoCapitalize="characters" autoCorrect="off" spellCheck={false} autoComplete="off" style={{ letterSpacing: '.18em', textAlign: 'center', fontSize: 20 }} />
         </label>
         <button className="btn block">Continue</button>
       </form>

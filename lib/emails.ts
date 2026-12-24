@@ -95,19 +95,19 @@ export const templates = {
   waitlist_referral: (d: { first_name?: string | null; friend?: string | null; position?: number | null; referrals: number; referrals_needed: number; founder: boolean; unlocked_founder: boolean; spots: number; share_url: string }) => {
     const who = d.friend || 'A friend';
     const progress = d.unlocked_founder
-      ? 'That’s 3 friends, so you’re now a Founding Member: a badge on your profile, first in line when invites go out, and extra invites to bring friends.'
+      ? 'That’s 3 friends, so you’re now a Founding Member: a badge on your profile, Founding Member pricing, and extra invites to bring friends.'
       : d.founder
-        ? `You’re already a Founding Member. Every friend who joins still moves you up ${d.spots} more spots.`
-        : `${d.referrals_needed} more ${d.referrals_needed === 1 ? 'friend' : 'friends'} and you’re a Founding Member: a badge on your profile, first in line, and extra invites.`;
+        ? 'You’re already a Founding Member. Friends who apply with your link count in your favor when we review.'
+        : `${d.referrals_needed} more ${d.referrals_needed === 1 ? 'friend' : 'friends'} and you’re a Founding Member: a badge on your profile, Founding Member pricing, and extra invites.`;
     return {
-      subject: d.unlocked_founder ? 'You’re a ScoreDate Founding Member' : `${who} joined with your link`,
-      preheader: `You moved up ${d.spots} spots on the waitlist.`,
-      eyebrow: 'Waitlist',
-      heading: d.unlocked_founder ? 'You’re a Founding Member.' : 'You moved up.',
+      subject: d.unlocked_founder ? 'You’re a ScoreDate Founding Member' : `${who} applied with your link`,
+      preheader: 'Friends who apply with your link count in your favor.',
+      eyebrow: 'Your application',
+      heading: d.unlocked_founder ? 'You’re a Founding Member.' : 'A friend applied.',
       kind: 'transactional',
       blocks: [
-        { p: `${hi(d.first_name)} ${who} just joined the ScoreDate waitlist with your link, so you moved up ${d.spots} spots.` },
-        { facts: [['Friends joined', String(d.referrals)]] },
+        { p: `${hi(d.first_name)} ${who} just applied to ScoreDate with your link. Friends who apply count in your favor when we review applications.` },
+        { facts: [['Friends who applied', String(d.referrals)]] },
         { p: progress },
         { button: { label: 'Share my link again', url: d.share_url } },
         { note: `Your link: ${d.share_url}` },
@@ -194,7 +194,7 @@ export const templates = {
     kind: 'transactional',
     blocks: [
       { p: `${hi(d.first_name)} thank you for applying to ScoreDate. We review every application by hand and open a limited number of spots in each neighborhood, and we aren’t able to offer you one right now.` },
-      { p: 'This isn’t a judgment of you. Spots change as ScoreDate grows, and you’re welcome to apply again in the future.' },
+      { p: 'This isn’t a judgment of you. Spots change as ScoreDate grows, and we keep your application on file and will email you if a spot opens.' },
       { note: 'Questions? Reply to this email and a person on our team will read it.' },
     ],
   }) satisfies Email,

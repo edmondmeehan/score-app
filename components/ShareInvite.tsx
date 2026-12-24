@@ -4,7 +4,7 @@ import { useState } from 'react';
 /** Copy / native-share for a waitlist referral link. */
 export default function ShareInvite({ url, compact = false }: { url: string; compact?: boolean }) {
   const [copied, setCopied] = useState(false);
-  const text = 'I just joined the waitlist for ScoreDate, the invite-only dating app where everyone’s credit and ID are verified. Join with my link:';
+  const text = 'I just joined the waitlist for ScoreDate, the invite-only dating app where everyone’s ID is verified and members share their credit band. Join with my link:';
   async function share() {
     if (typeof navigator !== 'undefined' && navigator.share) {
       try { await navigator.share({ title: 'ScoreDate', text, url }); return; } catch { /* cancelled */ }

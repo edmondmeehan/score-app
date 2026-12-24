@@ -27,7 +27,7 @@ export default async function Likes({ searchParams }: { searchParams: Promise<{ 
       {sp.error && <div className="notice error">{sp.error}</div>}
       {r.locked ? (
         <div className="card gold stack" style={{ gap: 10 }}>
-          <div className="row" style={{ gap: 8 }}>{Array.from({ length: Math.min(4, Math.max(1, r.count)) }).map((_, i) => <div key={i} className="photo" style={{ width: 64, filter: 'blur(10px)', opacity: .7 }}><span className="serif">?</span></div>)}</div>
+          <div className="row" style={{ gap: 8 }}>{Array.from({ length: Math.min(4, r.count) }).map((_, i) => <div key={i} className="photo" style={{ width: 64, filter: 'blur(10px)', opacity: .7 }}><span className="serif">?</span></div>)}</div>
           <strong>See who likes you with Premium</strong>
           <span className="small muted">Premium shows everyone who liked you, so you can like them back and start talking right away.</span>
           <Link href="/plans" className="btn block">See Premium</Link>

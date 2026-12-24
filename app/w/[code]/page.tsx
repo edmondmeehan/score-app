@@ -44,7 +44,7 @@ export default async function Spot({ params }: { params: Promise<{ code: string 
           </div>
           <p className="serif" style={{ fontSize: 34, margin: 0, lineHeight: 1.1 }}>{s.declined ? 'Not this time.' : s.approved ? 'You’re approved.' : 'Under review.'}</p>
           <span className="small muted">{s.declined
-            ? 'We aren’t able to offer you a spot right now. Spots change as ScoreDate grows, and you’re welcome to apply again in the future.'
+            ? 'We aren’t able to offer you a spot right now. Spots change as ScoreDate grows, and we’ll email you if one opens.'
             : s.approved
             ? 'Your invite goes out when ScoreDate opens its next drop in your neighborhood. Watch your email.'
             : 'Every application is reviewed by a person, neighborhood by neighborhood. We’ll email you if you’re invited.'} {s.referrals} friend{s.referrals === 1 ? '' : 's'} applied with your link so far.</span>

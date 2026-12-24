@@ -302,7 +302,7 @@ export const DOCS: Record<string, Doc> = {
     summary: 'ScoreDate works because everyone here is who they say they are and treats each other well. These are the rules every member agrees to.',
     sections: [
       { id: 'real', h: 'Be real', body: [
-        'Use your real first name, recent photos that clearly show you, and an honest profile. Your identity and band are verified, so everything else should be true too. No group photos as your first picture, no filters that change how you look, no photos of anyone else.',
+        'Use your real first name, recent photos that clearly show you, and an honest profile. Your identity is verified, so everything else, including your band, should be true too. No group photos as your first picture, no filters that change how you look, no photos of anyone else.',
       ] },
       { id: 'respect', h: 'Be respectful', body: [
         'Treat people the way you’d want to be treated at a dinner party. No harassment, insults, threats, or pressure. If someone isn’t interested or stops replying, let it go. A short, kind “not a match” message is always better than silence or persistence.',

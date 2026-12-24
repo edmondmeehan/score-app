@@ -57,17 +57,27 @@ export default async function Applications({ searchParams }: { searchParams: Pro
             </div>
             {a.why && <p className="small" style={{ margin: 0, lineHeight: 1.5, whiteSpace: 'pre-wrap' }}>“{a.why}”</p>}
             {a.reviewed_by && <span className="small muted">{a.review_status} by {a.reviewed_by}{a.reviewed_at ? ` · ${when(a.reviewed_at)}` : ''}{a.review_note ? ` · ${a.review_note}` : ''}</span>}
-            {a.status === 'invited' ? (
+            {a.status === 'invited' && a.decision_emailed === 'approved' ? (
               <span className="small" style={{ color: 'var(--gold)' }}>Invite sent · code {a.invite_code}</span>
+            ) : a.status === 'invited' ? (
+              <form action={reviewApplication.bind(null, 'approved')} className="stack" style={{ gap: 6 }}>
+                <input type="hidden" name="app_id" value={a.id} />
+                <input type="hidden" name="tab" value={tab} />
+                <input type="hidden" name="note" value={a.review_note || ''} />
+                <span className="small" style={{ color: 'var(--gold)' }}>Invite code {a.invite_code} · the email hasn’t gone out</span>
+                <div><button className="btn sm">Send invite email</button></div>
+              </form>
             ) : (
             <form action={reviewApplication.bind(null, a.review_status as Decision)} className="stack" style={{ gap: 8 }}>
-              <input type="hidden" name="id" value={a.id} />
+              {/* Enter in the note box must never trigger a decision: a disabled first submit button absorbs it. */}
+              <button type="submit" disabled hidden aria-hidden="true" tabIndex={-1} />
+              <input type="hidden" name="app_id" value={a.id} />
               <input type="hidden" name="tab" value={tab} />
               <input className="input" name="note" placeholder="Private note (optional)" maxLength={300} defaultValue={a.review_note || ''} style={{ fontSize: 13, padding: '8px 12px' }} />
               <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
-                {a.review_status !== 'approved' && <button className="btn sm" formAction={reviewApplication.bind(null, 'approved')}>Approve</button>}
+                <button className="btn sm" formAction={reviewApplication.bind(null, 'approved')}>{a.review_status === 'approved' ? 'Send invite' : 'Approve'}</button>
                 {a.review_status !== 'hold' && <button className="btn ghost sm" formAction={reviewApplication.bind(null, 'hold')}>Hold</button>}
-                {a.review_status !== 'declined' && <button className="btn ghost sm" formAction={reviewApplication.bind(null, 'declined')}>Decline</button>}
+                {(a.review_status !== 'declined' || a.decision_emailed !== 'declined') && <button className="btn ghost sm" formAction={reviewApplication.bind(null, 'declined')}>{a.review_status === 'declined' ? 'Send decline email' : 'Decline'}</button>}
                 {a.review_status !== 'pending' && <button className="btn ghost sm" formAction={reviewApplication.bind(null, 'pending')}>Back to review</button>}
               </div>
             </form>

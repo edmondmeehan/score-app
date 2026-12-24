@@ -58,7 +58,7 @@ export default async function Safety() {
   const TOOLS = [...BASE_TOOLS.slice(0, 3), BAND_TOOL[mode], ...BASE_TOOLS.slice(3)];
   return (
     <DocLayout eyebrow="Trust & safety" title="Safety Center" toc={TOC}
-      summary="Verified isn’t a slogan at ScoreDate. Every member’s identity, photos and credit band are checked before they can say hello. Here’s everything we do to keep you safe, and what you can do too.">
+      summary="Verified isn’t a slogan at ScoreDate. Every member’s government ID and live selfie are checked, and profile photos are matched to that selfie, before they can say hello. Credit bands are currently self-reported and labelled that way. Here’s everything we do to keep you safe, and what you can do too.">
       <div className="card" style={{ display: 'flex', gap: 12, alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', marginBottom: 32, borderColor: 'var(--alert)' }}>
         <span><strong>In immediate danger?</strong> <span className="muted">Call 911.</span></span>
         <a href="tel:911" className="btn sm">Call 911</a>

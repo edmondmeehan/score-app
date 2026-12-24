@@ -18,7 +18,7 @@ export default async function EditPost({ params, searchParams }: { params: Promi
       {sp.saved && <div className="notice test">Saved.</div>}
       {sp.error && <div className="notice error">{sp.error}</div>}
       <form action={savePost} className="card stack" style={{ gap: 14, maxWidth: 720 }}>
-        <input type="hidden" name="id" value={p?.id || ''} />
+        <input type="hidden" name="post_id" value={p?.id || ''} />
         <label className="field">Type
           <select className="input" name="kind" defaultValue={kind}>
             {(Object.keys(KIND_LABEL) as Post['kind'][]).map((k) => <option key={k} value={k}>{KIND_LABEL[k]}</option>)}

@@ -9,7 +9,7 @@ type E = { id: string; title: string; spent: number; story: string; share_ok: bo
 async function setStatus(form: FormData) {
   'use server';
   const { supabase } = await requireStaff();
-  const { error } = await supabase.rpc('staff_set_challenge_status', { p_id: String(form.get('id')), p_status: String(form.get('status')) });
+  const { error } = await supabase.rpc('staff_set_challenge_status', { p_id: String(form.get('row_id')), p_status: String(form.get('status')) });
   if (error) redirect('/admin/date-challenge?error=' + encodeURIComponent(error.message));
   revalidatePath('/admin/date-challenge');
   redirect('/admin/date-challenge');
@@ -40,7 +40,7 @@ export default async function DateChallenge({ searchParams }: { searchParams: Pr
             <span className="chip">{r.share_ok ? 'OK to feature' : 'Private'}</span>
             <span className="chip">{r.status}</span>
             <form action={setStatus} className="row" style={{ gap: 6 }}>
-              <input type="hidden" name="id" value={r.id} />
+              <input type="hidden" name="row_id" value={r.id} />
               {r.share_ok && r.status !== 'featured' && <button className="btn ghost sm" name="status" value="featured">Feature</button>}
               {r.status !== 'hidden' && <button className="btn ghost sm" name="status" value="hidden">Hide</button>}
               {r.status !== 'pending' && <button className="btn ghost sm" name="status" value="pending">Reset</button>}

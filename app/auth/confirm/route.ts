@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
   const tokenHash = url.searchParams.get('token_hash');
   const type = url.searchParams.get('type') as EmailOtpType | null;
   const nextParam = url.searchParams.get('next') || '';
-  const next = nextParam.startsWith('/') && !nextParam.startsWith('//') ? nextParam : '';
+  const next = /^\/(?![\/\\])[^\x00-\x1f\\]*$/.test(nextParam) ? nextParam : '';
   const fail = (msg: string, mode = 'signin') => NextResponse.redirect(new URL(`/signin?mode=${mode}&error=${encodeURIComponent(msg)}`, url.origin));
 
   if (!tokenHash || !type) return fail('That link is incomplete. Request a new one.');
@@ -35,8 +35,8 @@ export async function GET(request: NextRequest) {
   const store = await cookies();
   const invite = store.get('score_invite')?.value;
   if (invite) {
-    const { error: e } = await supabase.rpc('redeem_invite', { p_code: invite });
-    if (!e) {
+    const { data: redeemed, error: e } = await supabase.rpc('redeem_invite', { p_code: invite });
+    if (!e && redeemed === 'ok') {
       const { data: { user } } = await supabase.auth.getUser();
       await trackEvent('invite_redeemed', user?.id);
       if (user) after(() => flushNotifications(user.id, 10));

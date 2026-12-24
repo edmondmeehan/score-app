@@ -9,7 +9,7 @@ import { clientIp, verifyHuman } from '@/lib/turnstile';
 import { flushNotifications } from '@/lib/notify';
 import { logReviewerSignIn } from '@/lib/reviewerLog';
 
-const safeNext = (n: string) => (n.startsWith('/') && !n.startsWith('//') ? n : '');
+const safeNext = (n: string) => (/^\/(?![\/\\])[^\x00-\x1f\\]*$/.test(n) ? n : '');
 const back = (mode: string, next: string, msg: string, email = '') =>
   redirect(`/signin?mode=${mode}&next=${encodeURIComponent(next)}&email=${encodeURIComponent(email)}&error=${encodeURIComponent(msg)}`);
 
@@ -24,8 +24,8 @@ async function finish(next: string, fallback: string) {
   const store = await cookies();
   const invite = store.get('score_invite')?.value;
   if (invite) {
-    const { error } = await supabase.rpc('redeem_invite', { p_code: invite });
-    if (!error) {
+    const { data: redeemed, error } = await supabase.rpc('redeem_invite', { p_code: invite });
+    if (!error && redeemed === 'ok') {
       const { data: { user } } = await supabase.auth.getUser();
       await trackEvent('invite_redeemed', user?.id);
       if (user) after(() => flushNotifications(user.id, 10));
